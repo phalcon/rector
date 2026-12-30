@@ -1,7 +1,9 @@
 {
     // Infection is not in composer.json. See CONTRIBUTING.md.
     "$schema": "../vendor/infection/infection/resources/schema.json",
-    "source": { "directories": ["../config", "../src"] },
+    // Not "config": infection changes only code in functions. The fixtures test
+    // the files in "config".
+    "source": { "directories": ["../src"] },
     "tmpDir": "../tests/_output/infection",
     "logs": {
         "text": "../tests/_output/infection/infection.log",
