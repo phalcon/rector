@@ -20,4 +20,6 @@ use Rector\Config\RectorConfig;
  * for all upgrades between them.
  */
 return RectorConfig::configure()
-    ->withSets([]);
+    ->withSets([
+        __DIR__ . '/v5-to-v7/time.php',
+    ]);
