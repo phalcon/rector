@@ -5,7 +5,7 @@ php-version = "8.1"
 
 [source]
 paths    = ["config", "src"]
-includes = ["vendor"]
+includes = ["resources/stubs", "vendor"]
 
 # There is no baseline. All code is new, so correct each finding.
 [analyzer]
