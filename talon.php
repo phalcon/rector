@@ -16,6 +16,7 @@ return [
     // "config".
     'php'    => ['pcov.directory=' . __DIR__],
     'suites' => [
+        'app'  => ['config' => 'resources/phpunit.app.xml'],
         'unit' => ['config' => 'resources/phpunit.xml.dist'],
     ],
 ];

@@ -43,6 +43,28 @@ jobs:
           composer mago-guard
           composer mago-analyze
 
+  # Upgrades the test application and opens its pages on v6 and v8. It has its
+  # own job, because v8 needs PHP 8.3 or later.
+  app:
+    name: Test application
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Tests
+        run: composer test-app
+
   sonarqube:
     name: Coverage & SonarQube
     runs-on: ubuntu-latest

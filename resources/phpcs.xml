@@ -6,6 +6,8 @@
     <rule ref="Phalcon"/>
     <file>../config</file>
     <file>../src</file>
+    <file>../tests/app</file>
+    <file>../tests/functional</file>
     <file>../tests/unit</file>
     <!-- The code before and after a rule. It is not our code. -->
     <exclude-pattern>*/Fixture/*</exclude-pattern>

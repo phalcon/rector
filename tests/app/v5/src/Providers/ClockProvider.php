@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Providers;
+
+use App\Services\AppClock;
+use Phalcon\Di\DiInterface;
+use Phalcon\Di\ServiceProviderInterface;
+use Phalcon\Time\Clock\ClockInterface;
+
+final class ClockProvider implements ServiceProviderInterface
+{
+    public function register(DiInterface $container): void
+    {
+        $container->setShared(ClockInterface::class, function (): ClockInterface {
+            return new AppClock();
+        });
+    }
+}

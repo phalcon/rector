@@ -19,6 +19,8 @@ return ConfigFactory::create(
     [
         $root . '/config',
         $root . '/src',
+        $root . '/tests/app',
+        $root . '/tests/functional',
         $root . '/tests/unit',
     ],
     $root . '/tests/_output/.php-cs-fixer.cache'

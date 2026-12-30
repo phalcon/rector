@@ -14,7 +14,7 @@ declare(strict_types=1);
 use Phalcon\Rector\Set\PhalconSetList;
 use Rector\Config\RectorConfig;
 
+// The configuration that the guide recommends.
 return RectorConfig::configure()
     ->withImportNames()
-    ->withSets([PhalconSetList::V6_TO_V8])
-    ->withoutParallel();
+    ->withSets([PhalconSetList::V6_TO_V8]);

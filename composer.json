@@ -24,7 +24,10 @@
         "psr-4": { "Phalcon\\Rector\\": "src/" }
     },
     "autoload-dev": {
-        "psr-4": { "Phalcon\\Rector\\Tests\\Unit\\": "tests/unit/" }
+        "psr-4": {
+            "Phalcon\\Rector\\Tests\\Functional\\": "tests/functional/",
+            "Phalcon\\Rector\\Tests\\Unit\\": "tests/unit/"
+        }
     },
     "config": {
         "allow-plugins": {
@@ -46,6 +49,10 @@
         "mago-analyze": "mago --config resources/mago.toml analyze",
         "mago-guard": "mago --config resources/mago.toml guard",
         "test": "talon run unit",
+        "test-app": [
+            "@composer update --working-dir=resources/targets/v8 --no-interaction --no-progress",
+            "talon run app"
+        ],
         "test-coverage": "talon run unit -- --coverage-clover tests/_output/coverage.xml"
     }
 }
