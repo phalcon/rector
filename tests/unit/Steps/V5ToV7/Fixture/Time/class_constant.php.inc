@@ -26,7 +26,7 @@ final class Report
 {
     public function getClock(DiInterface $di): object
     {
-        return $di->get(\Phalcon\Contracts\Time\Clock\Clock::class);
+        return $di->get(\Phalcon\Contracts\Time\Clock::class);
     }
 }
 

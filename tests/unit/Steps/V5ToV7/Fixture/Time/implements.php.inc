@@ -22,7 +22,7 @@ namespace App;
 use DateTimeImmutable;
 use Phalcon\Time\Clock\ClockInterface;
 
-final class AppClock implements \Phalcon\Contracts\Time\Clock\Clock
+final class AppClock implements \Phalcon\Contracts\Time\Clock
 {
     public function now(): DateTimeImmutable
     {

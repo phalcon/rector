@@ -31,12 +31,12 @@ use Phalcon\Time\Clock\ClockInterface;
 final class Report
 {
     /**
-     * @var \Phalcon\Contracts\Time\Clock\Clock
+     * @var \Phalcon\Contracts\Time\Clock
      */
     private $clock;
 
     /**
-     * @param \Phalcon\Contracts\Time\Clock\Clock $clock
+     * @param \Phalcon\Contracts\Time\Clock $clock
      */
     public function setClock($clock): void
     {

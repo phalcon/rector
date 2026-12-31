@@ -17,7 +17,7 @@ namespace App;
 
 final class Report
 {
-    public function __construct(private \Phalcon\Contracts\Time\Clock\Clock $clock)
+    public function __construct(private \Phalcon\Contracts\Time\Clock $clock)
     {
     }
 }

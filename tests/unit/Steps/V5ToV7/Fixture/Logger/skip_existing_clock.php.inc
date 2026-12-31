@@ -3,7 +3,7 @@
 namespace App;
 
 use DateTimeZone;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 use Phalcon\Logger\Logger;
 use Phalcon\Logger\LoggerFactory;
 

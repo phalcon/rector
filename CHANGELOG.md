@@ -7,7 +7,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Added
 
 - The upgrade sets of `Phalcon\Rector\Set\PhalconSetList`: from v5 or v6 to v7 or v8.
-- The rule that changes `Phalcon\Time\Clock\ClockInterface` to `Phalcon\Contracts\Time\Clock\Clock`. [phalcon/cphalcon#17879](https://github.com/phalcon/cphalcon/issues/17879)
+- The rule that changes `Phalcon\Time\Clock\ClockInterface` to `Phalcon\Contracts\Time\Clock`. [phalcon/cphalcon#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - The rule that adds the return type to the classes that replace `Phalcon\Annotations\AnnotationsFactory::load()`. [phalcon/cphalcon#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - The rule that changes the old names of `Phalcon\Factory\Traits\ConfigTrait`. [phalcon/cphalcon#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - The rule that adds the parameter `$clock` to the classes that replace `Phalcon\Logger\LoggerFactory::newInstance()`. [phalcon/cphalcon#17881](https://github.com/phalcon/cphalcon/issues/17881)

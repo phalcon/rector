@@ -20,5 +20,5 @@ use Rector\Renaming\Rector\Name\RenameClassRector;
 return RectorConfig::configure()
     ->withConfiguredRule(RenameClassRector::class, [
         // https://github.com/phalcon/cphalcon/issues/17879
-        'Phalcon\Time\Clock\ClockInterface' => 'Phalcon\Contracts\Time\Clock\Clock',
+        'Phalcon\Time\Clock\ClockInterface' => 'Phalcon\Contracts\Time\Clock',
     ]);

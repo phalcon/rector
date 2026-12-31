@@ -33,7 +33,7 @@ final class AppLoggerFactory extends LoggerFactory
         string $name,
         array $adapters = [],
         DateTimeZone | null $timezone = null,
-        ?\Phalcon\Contracts\Time\Clock\Clock $clock = null
+        ?\Phalcon\Contracts\Time\Clock $clock = null
     ): Logger {
         return new Logger('app-' . $name, $adapters, $timezone);
     }
