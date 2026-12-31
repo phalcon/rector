@@ -60,8 +60,9 @@ final class V5AppTest extends TestCase
     public static function pages(): array
     {
         return [
-            'logger' => ['/logger', 'Logger: app-main'],
-            'time'   => ['/time', 'Now: 2026-12-30 12:00:00'],
+            'logger'  => ['/logger', 'Logger: app-main'],
+            'support' => ['/support', 'Helpers: PHALCON phalcon Phalcon'],
+            'time'    => ['/time', 'Now: 2026-12-30 12:00:00'],
         ];
     }
 
