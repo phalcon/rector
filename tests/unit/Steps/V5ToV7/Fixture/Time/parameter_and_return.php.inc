@@ -29,14 +29,14 @@ use Phalcon\Time\Clock\ClockInterface;
 
 final class Report
 {
-    private ?\Phalcon\Contracts\Time\Clock\Clock $clock;
+    private ?\Phalcon\Contracts\Time\Clock $clock;
 
-    public function __construct(?\Phalcon\Contracts\Time\Clock\Clock $clock = null)
+    public function __construct(?\Phalcon\Contracts\Time\Clock $clock = null)
     {
         $this->clock = $clock;
     }
 
-    public function getClock(): ?\Phalcon\Contracts\Time\Clock\Clock
+    public function getClock(): ?\Phalcon\Contracts\Time\Clock
     {
         return $this->clock;
     }

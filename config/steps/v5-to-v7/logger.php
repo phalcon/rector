@@ -30,7 +30,7 @@ return RectorConfig::configure()
             3,
             'clock',
             null,
-            new UnionType([new ObjectType('Phalcon\Contracts\Time\Clock\Clock'), new NullType()]),
+            new UnionType([new ObjectType('Phalcon\Contracts\Time\Clock'), new NullType()]),
             ArgumentAddingScope::SCOPE_CLASS_METHOD
         ),
     ]);

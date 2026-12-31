@@ -26,7 +26,7 @@ use Phalcon\Logger\LoggerFactory;
 
 final class AppLoggerFactory extends LoggerFactory
 {
-    public function newInstance(string $name, array $adapters = [], ?DateTimeZone $timezone = null, ?\Phalcon\Contracts\Time\Clock\Clock $clock = null): Logger
+    public function newInstance(string $name, array $adapters = [], ?DateTimeZone $timezone = null, ?\Phalcon\Contracts\Time\Clock $clock = null): Logger
     {
         return new Logger('app-' . $name, $adapters, $timezone);
     }
