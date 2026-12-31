@@ -21,6 +21,7 @@ use Rector\Config\RectorConfig;
  */
 return RectorConfig::configure()
     ->withSets([
+        __DIR__ . '/v5-to-v7/html.php',
         __DIR__ . '/v5-to-v7/logger.php',
         __DIR__ . '/v5-to-v7/support.php',
         __DIR__ . '/v5-to-v7/time.php',
