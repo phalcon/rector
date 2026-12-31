@@ -1,0 +1,54 @@
+x-rector: &rector
+  working_dir: /srv
+  environment:
+    # Rector and PHPStan keep their cache in the temporary folder of the system.
+    # This keeps it in the project.
+    TMPDIR: /srv/tests/_output/cache
+  volumes:
+    - .:/srv
+    # Read-only, to try the rules with each version of Phalcon and on real
+    # projects.
+    - ../cphalcon:/cphalcon:ro
+    - ../invo:/invo:ro
+    - ../phalcon:/phalcon:ro
+    - ../phalcon8:/phalcon8:ro
+    - ../vokuro:/vokuro:ro
+  command: tail -f /dev/null
+
+services:
+  rector-8.1:
+    <<: *rector
+    build:
+      context: .
+      dockerfile: resources/docker/Dockerfile
+      args:
+        PHP_VERSION: "8.1"
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: rector-8.1
+    hostname: rector-8.1
+
+  # Infection needs PHP 8.3 or later. See CONTRIBUTING.md.
+  rector-8.4:
+    <<: *rector
+    build:
+      context: .
+      dockerfile: resources/docker/Dockerfile
+      args:
+        PHP_VERSION: "8.4"
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: rector-8.4
+    hostname: rector-8.4
+
+  rector-8.5:
+    <<: *rector
+    build:
+      context: .
+      dockerfile: resources/docker/Dockerfile
+      args:
+        PHP_VERSION: "8.5"
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: rector-8.5
+    hostname: rector-8.5

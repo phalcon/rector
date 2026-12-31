@@ -1,0 +1,28 @@
+# Run from the project root with "composer mago-guard" and
+# "composer mago-analyze". composer.json has the exact version.
+version     = "1"
+php-version = "8.1"
+
+[source]
+paths    = ["config", "src"]
+includes = ["resources/stubs", "vendor"]
+
+# There is no baseline. All code is new, so correct each finding.
+[analyzer]
+check-missing-type-hints = true
+# A constant can have a type only from PHP 8.3.
+ignore                   = ["missing-constant-type"]
+# The default is "error". With "note", each new finding stops the CI.
+minimum-fail-level       = "note"
+
+[guard]
+minimum-fail-level = "note"
+
+# The files in "config" have no namespace.
+[[guard.perimeter.rules]]
+namespace = "@global"
+permit    = ["@native", "PHPStan\\Type\\**", "Phalcon\\Rector\\**", "Rector\\**"]
+
+[[guard.perimeter.rules]]
+namespace = "Phalcon\\Rector\\"
+permit    = ["@native", "PHPStan\\Type\\**", "Phalcon\\Rector\\**", "Rector\\**"]

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Phalcon Rector test application</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/logger">Logger</a>
+        <a href="/time">Time</a>
+    </nav>
+    {{ content() }}
+</body>
+</html>

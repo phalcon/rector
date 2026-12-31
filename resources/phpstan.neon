@@ -1,0 +1,10 @@
+parameters:
+    level: max
+    paths:
+        - %currentWorkingDirectory%/config
+        - %currentWorkingDirectory%/src
+        - %currentWorkingDirectory%/tests/functional
+        - %currentWorkingDirectory%/tests/unit
+    bootstrapFiles:
+        - %currentWorkingDirectory%/vendor/autoload.php
+    treatPhpDocTypesAsCertain: false

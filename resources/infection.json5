@@ -1,0 +1,17 @@
+{
+    // Infection is not in composer.json. See CONTRIBUTING.md.
+    "$schema": "../vendor/infection/infection/resources/schema.json",
+    // Not "config": infection changes only code in functions. The fixtures test
+    // the files in "config".
+    "source": { "directories": ["../src"] },
+    "tmpDir": "../tests/_output/infection",
+    "logs": {
+        "text": "../tests/_output/infection/infection.log",
+        "summary": "../tests/_output/infection/summary.log"
+    },
+    "mutators": { "@default": true },
+    "testFramework": "phpunit",
+    // Relative to this file, not the project root - phpunit.xml.dist sits
+    // beside it in resources/.
+    "phpUnit": { "configDir": "." }
+}

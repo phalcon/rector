@@ -1,0 +1,25 @@
+# octocov configuration - https://github.com/k1LoW/octocov
+#
+# Pull-request config: identical to octocov.yml, but the gate also has the
+# no-regression check (diff >= 0). Keep the rest of this file in sync with
+# octocov.yml.
+coverage:
+  paths:
+    - ../tests/_output/coverage.xml
+  acceptable: "current >= 100.0% && diff >= 0"
+  badge:
+    path: ../tests/_output/coverage.svg
+testExecutionTime:
+  steps:
+    - Tests with coverage
+comment:
+  if: is_pull_request
+summary:
+  if: true
+diff:
+  datastores:
+    - artifact://${GITHUB_REPOSITORY}
+report:
+  if: is_default_branch
+  datastores:
+    - artifact://${GITHUB_REPOSITORY}

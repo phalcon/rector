@@ -1,0 +1,9 @@
+{
+    "name": "phalcon/rector-target-v8",
+    "description": "The newest v8. The test application runs on it after the upgrade",
+    "type": "project",
+    "license": "BSD-3-Clause",
+    "require": {
+        "phalcon/phalcon": "8.0.x-dev"
+    }
+}
