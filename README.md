@@ -94,6 +94,10 @@ Rector does not change:
 - **Method calls on objects without a known type**, for example `$this->translate`.
 - **Behavior** that is different in the new version.
 
+### Children of `HelperFactory`
+
+If your class extends `Phalcon\Support\HelperFactory` and replaces `newInstance()`, Rector changes the name of the method to `getInstance()` and adds the return type `object`. It does not change a call to the parent. Change `parent::newInstance($name)` to `parent::getInstance($name)`.
+
 ### Children of `LoggerFactory`
 
 If your class extends `Phalcon\Logger\LoggerFactory` and replaces `newInstance()`, Rector adds the new parameter `$clock`. It does not use the parameter. Give it to the parent, or your logger ignores the clock:

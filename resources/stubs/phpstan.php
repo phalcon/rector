@@ -33,6 +33,10 @@ class ObjectType implements Type
     }
 }
 
+class ObjectWithoutClassType implements Type
+{
+}
+
 class UnionType implements Type
 {
     /**

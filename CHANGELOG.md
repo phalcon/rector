@@ -9,6 +9,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - The upgrade sets of `Phalcon\Rector\Set\PhalconSetList`: from v5 or v6 to v7 or v8.
 - The rule that changes `Phalcon\Time\Clock\ClockInterface` to `Phalcon\Contracts\Time\Clock\Clock`. [phalcon/cphalcon#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - The rule that adds the parameter `$clock` to the classes that replace `Phalcon\Logger\LoggerFactory::newInstance()`. [phalcon/cphalcon#17881](https://github.com/phalcon/cphalcon/issues/17881)
+- The rules that change `Phalcon\Support\HelperFactory` to `Phalcon\Support\HelperLocator`, and its method `newInstance()` to `getInstance()`. [phalcon/cphalcon#17892](https://github.com/phalcon/cphalcon/issues/17892)
 
 [keep_a_changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic_versioning]: https://semver.org/spec/v2.0.0.html

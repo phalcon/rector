@@ -8,6 +8,7 @@
     <nav>
         <a href="/">Home</a>
         <a href="/logger">Logger</a>
+        <a href="/support">Support</a>
         <a href="/time">Time</a>
     </nav>
     {{ content() }}
