@@ -7,6 +7,8 @@
 <body>
     <nav>
         <a href="/">Home</a>
+        <a href="/annotations">Annotations</a>
+        <a href="/factory">Factory</a>
         <a href="/html">Html</a>
         <a href="/logger">Logger</a>
         <a href="/support">Support</a>
