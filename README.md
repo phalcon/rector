@@ -91,12 +91,12 @@ Rector does not change:
 
 - **Class names in strings**, for example `$container->get('Phalcon\Time\Clock\ClockInterface')`. Search your project for the old names.
 - **Volt templates**, `composer.json` and the settings of PHP.
-- **Method calls on objects without a known type**, for example `$this->translate`.
+- **Method calls on objects without a known type**, for example `$this->tag` in a controller, or `$this->translate`.
 - **Behavior** that is different in the new version.
 
-### Children of `HelperFactory`
+### Children of `HelperFactory` and `TagFactory`
 
-If your class extends `Phalcon\Support\HelperFactory` and replaces `newInstance()`, Rector changes the name of the method to `getInstance()` and adds the return type `object`. It does not change a call to the parent. Change `parent::newInstance($name)` to `parent::getInstance($name)`.
+If your class extends `Phalcon\Html\TagFactory` or `Phalcon\Support\HelperFactory` and replaces `newInstance()`, Rector changes the name of the method to `getInstance()` and adds the return type `object`. It does not change a call to the parent. Change `parent::newInstance($name)` to `parent::getInstance($name)`.
 
 ### Children of `LoggerFactory`
 
@@ -122,6 +122,13 @@ Two forms of `newInstance()` need your attention:
 ### Children of `AbstractLogger` and `Logger`
 
 The protected property `$timezone` is removed. If your class reads `$this->timezone`, keep the time zone in your own property.
+
+### Children of `Assets\Manager`, `Forms\Form` and the form elements
+
+In the new version, these classes use the contract `Phalcon\Contracts\Html\TagLocator`. Rector writes `Phalcon\Html\TagLocator` in your class:
+
+- If your class replaces `setTagFactory()` or declares the property `$tagFactory`, change the type to the contract. If not, the new version stops with an error.
+- The contract has only `getInstance()` and `has()`. Change a call such as `$this->tagFactory->label($name)` to `$this->tagFactory->getInstance('label')($name)`.
 
 ## Contributing
 

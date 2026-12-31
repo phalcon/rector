@@ -60,6 +60,7 @@ final class V5AppTest extends TestCase
     public static function pages(): array
     {
         return [
+            'html'    => ['/html', 'Tags: <strong>Phalcon</strong> <input type="text"'],
             'logger'  => ['/logger', 'Logger: app-main'],
             'support' => ['/support', 'Helpers: PHALCON phalcon Phalcon'],
             'time'    => ['/time', 'Now: 2026-12-30 12:00:00'],
