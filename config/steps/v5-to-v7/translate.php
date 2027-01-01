@@ -20,7 +20,11 @@ use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\Renaming\Rector\Name\RenameClassRector;
 use Rector\Renaming\ValueObject\MethodCallRename;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeDeclarationRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\AddReturnTypeDeclarationRector;
 use Rector\TypeDeclaration\ValueObject\AddParamTypeDeclaration;
+use Rector\TypeDeclaration\ValueObject\AddReturnTypeDeclaration;
+
+$gettext = 'Phalcon\Translate\Adapter\Gettext';
 
 return RectorConfig::configure()
     ->withConfiguredRule(AddParamTypeDeclarationRector::class, [
@@ -28,11 +32,18 @@ return RectorConfig::configure()
         // For the classes that replace the method. The new method also accepts
         // a string.
         new AddParamTypeDeclaration(
-            'Phalcon\Translate\Adapter\Gettext',
+            $gettext,
             'setLocale',
             1,
             new UnionType([new ArrayType(new MixedType(), new MixedType()), new StringType()])
         ),
+    ])
+    ->withConfiguredRule(AddReturnTypeDeclarationRector::class, [
+        // https://github.com/phalcon/cphalcon/issues/17916
+        // For the classes that replace the methods. The old return type
+        // `false|string` is a fatal error with the new parent.
+        new AddReturnTypeDeclaration($gettext, 'getLocale', new StringType()),
+        new AddReturnTypeDeclaration($gettext, 'setLocale', new StringType()),
     ])
     ->withConfiguredRule(RenameMethodRector::class, [
         // https://github.com/phalcon/cphalcon/issues/17914
@@ -40,7 +51,7 @@ return RectorConfig::configure()
         // example the result of the factory.
         new MethodCallRename('Phalcon\Translate\Adapter\AdapterInterface', 'exists', 'has'),
         new MethodCallRename('Phalcon\Translate\Adapter\Csv', 'exists', 'has'),
-        new MethodCallRename('Phalcon\Translate\Adapter\Gettext', 'exists', 'has'),
+        new MethodCallRename($gettext, 'exists', 'has'),
         new MethodCallRename('Phalcon\Translate\Adapter\NativeArray', 'exists', 'has'),
     ])
     ->withConfiguredRule(RenameClassRector::class, [
