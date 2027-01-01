@@ -57,4 +57,7 @@ return RectorConfig::configure()
     ->withConfiguredRule(RenameClassRector::class, [
         // https://github.com/phalcon/cphalcon/issues/17914
         'Phalcon\Translate\Exceptions\MissingContent' => 'Phalcon\Translate\Exceptions\MissingRequiredParameter',
+        // https://github.com/phalcon/cphalcon/issues/17918
+        'Phalcon\Translate\Adapter\AdapterInterface'           => 'Phalcon\Contracts\Translate\Translator',
+        'Phalcon\Translate\Interpolator\InterpolatorInterface' => 'Phalcon\Contracts\Translate\Interpolator',
     ]);
