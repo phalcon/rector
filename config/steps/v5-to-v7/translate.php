@@ -20,7 +20,9 @@ use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\Renaming\Rector\Name\RenameClassRector;
 use Rector\Renaming\ValueObject\MethodCallRename;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeDeclarationRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\AddReturnTypeDeclarationRector;
 use Rector\TypeDeclaration\ValueObject\AddParamTypeDeclaration;
+use Rector\TypeDeclaration\ValueObject\AddReturnTypeDeclaration;
 
 return RectorConfig::configure()
     ->withConfiguredRule(AddParamTypeDeclarationRector::class, [
@@ -33,6 +35,13 @@ return RectorConfig::configure()
             1,
             new UnionType([new ArrayType(new MixedType(), new MixedType()), new StringType()])
         ),
+    ])
+    ->withConfiguredRule(AddReturnTypeDeclarationRector::class, [
+        // https://github.com/phalcon/cphalcon/issues/17916
+        // For the classes that replace the methods. The old return type
+        // `false|string` is a fatal error with the new parent.
+        new AddReturnTypeDeclaration('Phalcon\Translate\Adapter\Gettext', 'getLocale', new StringType()),
+        new AddReturnTypeDeclaration('Phalcon\Translate\Adapter\Gettext', 'setLocale', new StringType()),
     ])
     ->withConfiguredRule(RenameMethodRector::class, [
         // https://github.com/phalcon/cphalcon/issues/17914
