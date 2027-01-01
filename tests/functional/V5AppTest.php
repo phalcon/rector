@@ -66,6 +66,7 @@ final class V5AppTest extends TestCase
             'logger'      => ['/logger', 'Logger: app-main'],
             'support'     => ['/support', 'Helpers: PHALCON phalcon Phalcon'],
             'time'        => ['/time', 'Now: 2026-12-30 12:00:00'],
+            'translate'   => ['/translate', 'Parent: Phalcon\Translate\Adapter\Gettext'],
         ];
     }
 

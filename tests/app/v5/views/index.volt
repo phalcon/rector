@@ -13,6 +13,7 @@
         <a href="/logger">Logger</a>
         <a href="/support">Support</a>
         <a href="/time">Time</a>
+        <a href="/translate">Translate</a>
     </nav>
     {{ content() }}
 </body>

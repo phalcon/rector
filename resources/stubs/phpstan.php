@@ -22,6 +22,17 @@ interface Type
 {
 }
 
+class ArrayType implements Type
+{
+    public function __construct(Type $keyType, Type $itemType)
+    {
+    }
+}
+
+class MixedType implements Type
+{
+}
+
 class NullType implements Type
 {
 }
@@ -34,6 +45,10 @@ class ObjectType implements Type
 }
 
 class ObjectWithoutClassType implements Type
+{
+}
+
+class StringType implements Type
 {
 }
 

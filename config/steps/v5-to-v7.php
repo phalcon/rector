@@ -27,4 +27,5 @@ return RectorConfig::configure()
         __DIR__ . '/v5-to-v7/logger.php',
         __DIR__ . '/v5-to-v7/support.php',
         __DIR__ . '/v5-to-v7/time.php',
+        __DIR__ . '/v5-to-v7/translate.php',
     ]);
