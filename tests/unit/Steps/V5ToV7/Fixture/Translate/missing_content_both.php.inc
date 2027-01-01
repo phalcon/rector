@@ -32,7 +32,7 @@ use Phalcon\Translate\TranslateFactory;
 
 final class Labels
 {
-    public function create(TranslateFactory $factory, string $name): ?AdapterInterface
+    public function create(TranslateFactory $factory, string $name): ?\Phalcon\Contracts\Translate\Translator
     {
         try {
             return $factory->newInstance($name);

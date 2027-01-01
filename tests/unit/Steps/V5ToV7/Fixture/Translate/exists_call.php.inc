@@ -35,7 +35,7 @@ use Phalcon\Translate\TranslateFactory;
 
 final class Labels
 {
-    public function find(AdapterInterface $adapter, Csv $csv, Gettext $gettext, NativeArray $array): bool
+    public function find(\Phalcon\Contracts\Translate\Translator $adapter, Csv $csv, Gettext $gettext, NativeArray $array): bool
     {
         return $adapter->has('hi') || $csv->has('hi') || $gettext->has('hi') || $array->has('hi');
     }
